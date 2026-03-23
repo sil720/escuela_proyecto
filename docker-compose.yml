@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: informacion_escuela
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: escuela525
+      POSTGRES_DB: evaluacion
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./informacion:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  django:
+    build: ./django
+    container_name: django_app
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./django:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+docker exec -it django_app bash
+python manage.py migrate
+python manage.py createsuperuser
+      - postgres
+

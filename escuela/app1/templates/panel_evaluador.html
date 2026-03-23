@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Evaluador - Escuela 525</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- Encabezado con logo fijo -->
+    <header class="bg-success text-white text-center py-4">
+        <div class="container d-flex align-items-center justify-content-center">
+            <img src="/static/img/logo.png" alt="Logo Escuela 525" class="me-3" style="height:60px;">
+            <h1 class="m-0">Panel del Evaluador Docente</h1>
+        </div>
+        <p>Bienvenido {{ request.user.username }}</p>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'inicio' %}">Inicio</a>
+            <div class="collapse navbar-collapse show">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'lista_alumnos' %}">Consultar Alumnos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'registrar_alumno' %}">Registrar Alumno</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'modificar_alumno' %}">Actualizar Datos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Personalizar Panel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container mt-4">
+        <h2 class="text-center">Opciones disponibles para el Evaluador</h2>
+        <p class="text-center">Puede registrar, consultar y modificar datos de alumnos, además de personalizar su entorno visual.</p>
+
+        <div class="row mt-4">
+            <!-- Registrar alumno -->
+            <div class="col-md-3">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Registrar Alumno</h5>
+                        <p class="card-text">Agregar un nuevo alumno al sistema.</p>
+                        <a href="{% url 'registrar_alumno' %}" class="btn btn-success">Ir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultar alumnos -->
+            <div class="col-md-3">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Consultar Alumnos</h5>
+                        <p class="card-text">Ver lista completa de alumnos registrados.</p>
+                        <a href="{% url 'lista_alumnos' %}" class="btn btn-primary">Ir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actualizar datos -->
+            <div class="col-md-3">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Actualizar Datos</h5>
+                        <p class="card-text">Modificar información de un alumno existente.</p>
+                        <a href="{% url 'modificar_alumno' %}" class="btn btn-warning">Ir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personalización (sin cambiar logo) -->
+            <div class="col-md-3">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Personalizar Panel</h5>
+                        <p class="card-text">Cambiar colores y tipografía del panel.</p>
+                        <form>
+                            <div class="mb-2">
+                                <label class="form-label">Color principal</label>
+                                <input type="color" class="form-control form-control-color">
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Tipografía</label>
+                                <select class="form-select">
+                                    <option>Arial</option>
+                                    <option>Verdana</option>
+                                    <option>Times New Roman</option>
+                                    <option>Courier New</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100">Aplicar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nueva sección: Consulta por DNI -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Consultar Alumno por DNI</h5>
+                        <p class="card-text">Verifique si un alumno está registrado en el sistema.</p>
+                        <form method="post" action="{% url 'consultar_alumno' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <input type="text" name="dni" class="form-control" placeholder="Ingrese DNI del alumno" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Consultar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

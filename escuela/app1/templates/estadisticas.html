@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas - Escuela 525</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Estadísticas de Evaluaciones Visuales</h2>
+
+        <!-- Tabla de estadísticas -->
+        <div class="card shadow">
+            <div class="card-body">
+                <h4 class="card-title text-center">Resumen General</h4>
+                <table class="table table-bordered table-striped mt-3 text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Fueron al Oftalmólogo</th>
+                            <th>No fueron</th>
+                            <th>En tratamiento</th>
+                            <th>No en tratamiento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ estadisticas.fueron }}</td>
+                            <td>{{ estadisticas.no_fueron }}</td>
+                            <td>{{ estadisticas.en_tratamiento }}</td>
+                            <td>{{ estadisticas.no_tratamiento }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Gráfico simple con Bootstrap Progress -->
+        <div class="card shadow mt-4">
+            <div class="card-body">
+                <h4 class="card-title text-center">Visualización</h4>
+                <p>Alumnos que fueron al oftalmólogo:</p>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ porcentaje_fueron }}%;" 
+                         aria-valuenow="{{ porcentaje_fueron }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ porcentaje_fueron }}%
+                    </div>
+                </div>
+                <p>Alumnos en tratamiento:</p>
+                <div class="progress">
+                    <div class="progress-bar bg-warning" role="progressbar" 
+                         style="width: {{ porcentaje_tratamiento }}%;" 
+                         aria-valuenow="{{ porcentaje_tratamiento }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ porcentaje_tratamiento }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón volver -->
+        <div class="text-center mt-4">
+            <a href="{% url 'panel_evaluador' %}" class="btn btn-secondary">Volver al Panel Evaluador</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
